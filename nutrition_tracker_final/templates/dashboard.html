@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Nutrition Tracker</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="nav">
+    <h3>🍽 Nutrition Tracker</h3>
+    <a href="/logout">Logout</a>
+</div>
+
+<div class="container">
+
+    <!-- WELCOME -->
+    <div class="card">
+        <h2>Welcome {{ user }} 👋</h2>
+        <p>Track your daily nutrition smartly</p>
+    </div>
+
+    <!-- ADD FOOD -->
+    <div class="card">
+        <h3>Add Food</h3>
+
+        <form method="POST">
+
+            <!-- FOOD -->
+            <select name="food" required>
+                {% for f in foods %}
+                <option value="{{ f.name }}">
+                    {{ f.name }} - {{ f.calories }} kcal
+                </option>
+                {% endfor %}
+            </select>
+
+            <!-- MEAL TYPE -->
+            <select name="meal" required>
+                <option value="Breakfast">Breakfast</option>
+                <option value="Lunch">Lunch</option>
+                <option value="Dinner">Dinner</option>
+                <option value="Snack">Snack</option>
+            </select>
+
+            <!-- QUANTITY -->
+            <input type="number" name="qty" placeholder="Quantity" required>
+
+            <button type="submit">Add Food</button>
+        </form>
+    </div>
+
+    <!-- SUMMARY -->
+    <div class="card">
+        <h3>Daily Summary</h3>
+
+        <h2>{{ total }} / {{ goal }} kcal</h2>
+
+        <div class="bar">
+            <div class="fill"
+                 style="width: {{ percent }}%;
+                 background: {% if total > goal %}red{% else %}green{% endif %};">
+            </div>
+        </div>
+
+        {% if total > goal %}
+        <p style="color:red;font-weight:bold;">⚠ Calorie Limit Exceeded</p>
+        {% endif %}
+    </div>
+
+    <!-- AI SUGGESTION -->
+    <div class="card">
+        <h3>AI Diet Suggestion 🤖</h3>
+        <p>{{ suggestion }}</p>
+    </div>
+
+    <!-- GRAPH -->
+    <div class="card">
+        <h3>Calorie Graph 📊</h3>
+        <canvas id="calorieChart"></canvas>
+    </div>
+
+    <!-- MEALS -->
+    <div class="card">
+        <h3>Today's Meals</h3>
+
+        {% if meals|length == 0 %}
+            <p style="opacity:0.6;">No meals added yet 🍽</p>
+        {% endif %}
+
+        {% for m in meals %}
+        <div class="meal-item">
+
+            <span>
+                🍴 {{ m.food }} ({{ m.meal }}) - {{ m.qty }} qty - {{ m.calories }} kcal
+            </span>
+
+            <form method="POST">
+                <input type="hidden" name="delete_index" value="{{ m.id }}">
+                <button class="delete-btn">Delete</button>
+            </form>
+
+        </div>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+<!-- CHART JS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+const ctx = document.getElementById('calorieChart');
+
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: {{ labels|tojson }},
+        datasets: [{
+            label: 'Calories',
+            data: {{ values|tojson }},
+            backgroundColor: '#3b82f6'
+        }]
+    }
+});
+</script>
+
+</body>
+</html>

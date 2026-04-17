@@ -1,0 +1,24 @@
+{
+    "meals": [
+        {
+            "food": "Rice",
+            "qty": 11,
+            "calories": 2200
+        },
+        {
+            "food": "Idli",
+            "qty": 4,
+            "calories": 280
+        },
+        {
+            "food": "Apple",
+            "qty": 27,
+            "calories": 2565
+        },
+        {
+            "food": "Banana",
+            "qty": 24,
+            "calories": 2520
+        }
+    ]
+}

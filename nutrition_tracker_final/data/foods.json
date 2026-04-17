@@ -1,0 +1,9 @@
+{
+  "foods": [
+    {"name": "Idli", "calories": 70},
+    {"name": "Dosa", "calories": 120},
+    {"name": "Rice", "calories": 200},
+    {"name": "Apple", "calories": 95},
+    {"name": "Banana", "calories": 105}
+  ]
+}

@@ -1,0 +1,124 @@
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    margin: 0;
+    background: #0b1220;   /* dark premium background */
+    color: #e5e7eb;
+}
+
+/* NAVBAR */
+.nav {
+    background: linear-gradient(90deg, #111827, #0f172a);
+    color: white;
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #1f2937;
+}
+
+.nav a {
+    color: white;
+    text-decoration: none;
+    background: linear-gradient(90deg, #ef4444, #dc2626);
+    padding: 8px 14px;
+    border-radius: 10px;
+}
+
+/* CONTAINER */
+.container {
+    width: 65%;
+    margin: 30px auto;
+}
+
+/* CARD (GLASS EFFECT) */
+.card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    padding: 20px;
+    margin-bottom: 18px;
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+/* HEADINGS */
+h2, h3 {
+    color: #f9fafb;
+}
+
+/* INPUTS */
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 12px;
+    border: 1px solid #374151;
+    background: #111827;
+    color: white;
+}
+
+/* BUTTON */
+button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(90deg, #3b82f6, #2563eb);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.02);
+    box-shadow: 0 0 15px rgba(59,130,246,0.5);
+}
+
+/* PROGRESS BAR */
+.bar {
+    width: 100%;
+    height: 18px;
+    background: #1f2937;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.fill {
+    height: 100%;
+    transition: width 0.5s ease;
+    background: linear-gradient(90deg, #22c55e, #16a34a);
+}
+
+/* MEAL ITEM */
+.meal-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px;
+    margin: 8px 0;
+    background: rgba(255,255,255,0.05);
+    border-radius: 12px;
+    border-left: 4px solid #3b82f6;
+}
+
+/* DELETE */
+.delete-btn {
+    background: #ef4444;
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+/* LINKS */
+a {
+    color: #60a5fa;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+    .container {
+        width: 92%;
+    }
+}
